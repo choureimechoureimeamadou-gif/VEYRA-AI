@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Veyra AI</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b1020;
+      color: white;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      background: #11182c;
+      border-bottom: 1px solid #252d45;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #8b5cf6;
+    }
+
+    .premium {
+      border: none;
+      border-radius: 20px;
+      padding: 10px 16px;
+      background: #8b5cf6;
+      color: white;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 850px;
+      margin: auto;
+      padding: 25px 15px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 34px;
+      margin-top: 25px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #aab1c5;
+      margin: 12px 0 30px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .category {
+      background: #151d33;
+      border: 1px solid #2b3654;
+      border-radius: 16px;
+      padding: 18px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .category:hover {
+      transform: scale(1.03);
+      border-color: #8b5cf6;
+    }
+
+    .icon {
+      font-size: 28px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .chat-box {
+      background: #151d33;
+      border: 1px solid #2b3654;
+      border-radius: 22px;
+      padding: 15px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 130px;
+      border: none;
+      resize: none;
+      outline: none;
+      background: transparent;
+      color: white;
+      font-size: 17px;
+      padding: 10px;
+    }
+
+    textarea::placeholder {
+      color: #8790a8;
+    }
+
+    .bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid #2b3654;
+    }
+
+    .create {
+      border: none;
+      border-radius: 25px;
+      padding: 13px 25px;
+      background: linear-gradient(90deg, #8b5cf6, #6366f1);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .result {
+      display: none;
+      margin-top: 25px;
+      background: #151d33;
+      border-radius: 18px;
+      border: 1px solid #2b3654;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .result h2 {
+      margin-bottom: 12px;
+      color: #a78bfa;
+    }
+
+    footer {
+      text-align: center;
+      color: #737b91;
+      padding: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">VEYRA<span>AI</span></div>
+  <button class="premium">💎 Premium</button>
+</header>
+
+<main>
+
+  <h1>Que veux-tu créer aujourd'hui ?</h1>
+
+  <p class="subtitle">
+    Une seule idée peut devenir quelque chose d'extraordinaire.
+  </p>
+
+  <div class="categories">
+
+    <div class="category" onclick="choose('Créer une publicité')">
+      <span class="icon">📢</span>
+      Publicité
+    </div>
+
+    <div class="category" onclick="choose('Créer un script vidéo')">
+      <span class="icon">🎬</span>
+      Vidéo
+    </div>
+
+    <div class="category" onclick="choose('Donner une idée de business')">
+      <span class="icon">💡</span>
+      Business
+    </div>
+
+    <div class="category" onclick="choose('Créer un texte')">
+      <span class="icon">✍️</span>
+      Texte
+    </div>
+
+    <div class="category" onclick="choose('Créer une idée de contenu')">
+      <span class="icon">🚀</span>
+      Contenu
+    </div>
+
+  </div>
+
+  <div class="chat-box">
+
+    <textarea
+      id="prompt"
+      placeholder="Écris ce que tu veux créer... Exemple : Fais-moi une publicité pour une boutique de vêtements."
+    ></textarea>
+
+    <div class="bottom">
+
+      <span>✨ VEYRA AI</span>
+
+      <button class="create" onclick="createContent()">
+        Créer ✨
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="result" id="result">
+
+    <h2>✨ Résultat VEYRA</h2>
+
+    <p id="resultText"></p>
+
+  </div>
+
+</main>
+
+<footer>
+  © 2026 VEYRA AI — Imagine. Crée. Avance. 🚀
+</footer>
+
+<script>
+
+function choose(text) {
+
+  document.getElementById("prompt").value = text + " : ";
+
+  document.getElementById("prompt").focus();
+
+}
+
+function createContent() {
+
+  const prompt = document.getElementById("prompt").value;
+
+  const result = document.getElementById("result");
+
+  const resultText = document.getElementById("resultText");
+
+  if (prompt.trim() === "") {
+
+    alert("Écris ce que tu veux créer !");
+
+    return;
+
+  }
+
+  result.style.display = "block";
+
+  resultText.innerHTML =
+    "🚀 <b>Ta demande :</b><br>" +
+    prompt +
+    "<br><br>" +
+    "✨ VEYRA AI est prête à créer ton contenu. " +
+    "La prochaine étape sera de connecter une véritable intelligence artificielle.";
+
+}
+
+</script>
+
+</body>
+</html>
